@@ -22,8 +22,10 @@ const SKILL_GROUPS = [
       </svg>
     ),
     skills: [
-      { name: 'Scikit-learn', icon: devicon('scikitlearn'), color: '#F7931E' },
+      { name: 'PyTorch', icon: devicon('pytorch'), color: '#EE4C2C' },
       { name: 'TensorFlow', icon: devicon('tensorflow'), color: '#FF6F00' },
+      { name: 'Scikit-learn', icon: devicon('scikitlearn'), color: '#F7931E' },
+      { name: 'OpenCV', icon: devicon('opencv'), color: '#5C3EE8' },
       { name: 'LangChain', icon: simpleIcon('langchain', 'ffffff'), color: '#1C64F2' },
       { name: 'Llama', icon: simpleIcon('meta', 'ffffff'), color: '#0081FB' },
       { name: 'ChromaDB', icon: chromadbIcon, color: '#FF6446' },
@@ -99,6 +101,7 @@ const SKILL_GROUPS = [
       </svg>
     ),
     skills: [
+      { name: 'Docker', icon: devicon('docker'), color: '#2496ED' },
       { name: 'Git', icon: devicon('git'), color: '#F05032' },
       { name: 'VS Code', icon: devicon('vscode'), color: '#007ACC' },
       { name: 'Jupyter', icon: devicon('jupyter'), color: '#F37626' },

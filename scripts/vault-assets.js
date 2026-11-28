@@ -32,7 +32,7 @@ function extractAssetNames(markdown) {
 
   for (const match of markdown.matchAll(pattern)) {
     const value = (match[1] || match[2] || '').trim();
-    if (value) names.add(path.basename(value));
+    if (value) names.add(path.win32.basename(value));
   }
 
   return names;

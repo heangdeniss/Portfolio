@@ -3,13 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
-    "dev": "vite",
+    "dev": "node ./node_modules/vite/bin/vite.js",
     "prebuild": "node scripts/generate-seo.js",
-    "build": "vite build",
+    "build": "node ./node_modules/vite/bin/vite.js build",
     "generate:seo": "node scripts/generate-seo.js",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "lint": "node ./node_modules/eslint/bin/eslint.js .",
+    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "postinstall": "node scripts/sync-native-deps.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

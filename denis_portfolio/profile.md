@@ -17,6 +17,7 @@ roles:
 specializations:
   - Predictive Modeling
   - RAG Architectures
+  - Computer Vision (YOLOv11)
   - Probabilistic Models (HMM)
   - FastAPI & React
 taglineLines:
@@ -48,6 +49,7 @@ related:
   - Credit Risk RAG
   - LendingClub Pipeline
   - HMM POS Tagger
+  - Parking Occupancy CV
   - MPTC Internship
   - ITC Degree
 ---

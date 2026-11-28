@@ -561,7 +561,7 @@ export default function Projects() {
           <div className="showcase__meta-stat">
             <span className="showcase__meta-stat-top">
               <strong className="showcase__meta-stat-num">
-                <CountUp end={2} padStart={2} duration={1.35} />
+                <CountUp end={3} padStart={2} duration={1.35} />
               </strong>
               <span className="showcase__meta-stat-label">Domains</span>
             </span>

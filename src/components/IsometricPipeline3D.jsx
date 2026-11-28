@@ -91,6 +91,36 @@ const PIPELINE_LAYERS_BY_SLUG = {
       color: '#10b981',
     },
   ],
+  'parking-occupancy-cv': [
+    {
+      step: '01',
+      label: '1. Shared YOLO Data Pipeline',
+      sub: '620 Images • 4,723 Boxes • EXIF & xyxy Background Remap',
+      tag: 'DATASET',
+      color: '#38bdf8',
+    },
+    {
+      step: '02',
+      label: '2. Dual-Model AMP Training',
+      sub: 'YOLOv11s vs. Faster R-CNN (ResNet50-FPN-v2) • RTX 3050 FP16',
+      tag: 'DETECTORS',
+      color: '#06b6d4',
+    },
+    {
+      step: '03',
+      label: '3. Greedy-IoU COCO Benchmark',
+      sub: '0.969 / 0.705 mAP • 0 Class Swaps • 4.2× Faster, 9× Smaller',
+      tag: 'EVALUATION',
+      color: '#f59e0b',
+    },
+    {
+      step: '04',
+      label: '4. FastAPI + React + Docker',
+      sub: '6 REST Endpoints • 44.4 FPS Async Streams • CPU/GPU Compose',
+      tag: 'SERVING UI',
+      color: '#10b981',
+    },
+  ],
 };
 
 function buildLayersForProject(project) {

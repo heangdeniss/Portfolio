@@ -40,6 +40,7 @@ Welcome to my data analytics portfolio. This repository highlights selected proj
 - [Project 2: LendingClub Data Analysis](#project-2-lendingclub-data-analysis)
 - [Project 3: AI Educational Chatbot](#project-3-ai-educational-chatbot)
 - [Project 4: HMM Part-of-Speech Tagger & Text Segmentation (PGM)](#project-4-hmm-part-of-speech-tagger--text-segmentation-pgm)
+- [Project 5: Parking Lot Occupancy Detection — YOLOv11 vs. Faster R-CNN](#project-5-parking-lot-occupancy-detection--yolov11-vs-faster-rcnn)
 - [Contact](#contact)
 - [Author](#author)
 
@@ -110,6 +111,13 @@ Implemented a Hidden Markov Model (HMM) from mathematical first principles for s
 
 - Tech stack: Python, NLP, PGM, HMM, Viterbi, NLTK
 - Repo: https://github.com/heangdeniss/HMM-Text_Segmentation
+
+### Project 5: Parking Lot Occupancy Detection — YOLOv11 vs. Faster R-CNN
+
+Built a full-stack parking occupancy detector with dual YOLOv11s / Faster R-CNN (ResNet50-FPN-v2) inference on a 620-image / 4,723-box dataset, reproducible greedy-IoU COCO benchmarking (0.969 mAP50, 0.705 mAP50-95, 0 class swaps), and a live side-by-side FastAPI + React 18 web app (44.4 FPS vs. 12.6 FPS) deployed via Docker.
+
+- Tech stack: Python 3.13, PyTorch, Torchvision, Ultralytics YOLOv11, FastAPI, React 18, OpenCV, Docker
+- Repo: https://github.com/heangdeniss/Computer_vision_parking_lot_Detection
 
 ## Contact
 

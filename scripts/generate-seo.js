@@ -152,9 +152,22 @@ export default function seoPlugin() {
   };
 }
 
-const isMain =
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+const canonicalPath = (target) => {
+  try {
+    return fs.realpathSync(target);
+  } catch {
+    return path.resolve(target);
+  }
+};
+
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  const entry = canonicalPath(process.argv[1]);
+  const self = canonicalPath(fileURLToPath(import.meta.url));
+  return process.platform === 'win32'
+    ? entry.toLowerCase() === self.toLowerCase()
+    : entry === self;
+})();
 
 if (isMain) {
   const { siteUrl, lastmod } = generateSeoFiles();

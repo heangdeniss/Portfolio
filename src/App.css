@@ -1890,6 +1890,25 @@
   margin-top: 0;
 }
 
+/* Details button — opens the experience dossier */
+.timeline-card__btn--details {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+.timeline-card__btn--details:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.18);
+}
+
+.timeline-card__btn--details svg {
+  flex-shrink: 0;
+}
+
 @media (max-width: 640px) {
   .timeline-card__btn-row {
     flex-direction: column;

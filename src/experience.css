@@ -1583,10 +1583,10 @@ body.cursor-custom textarea {
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: clamp(16px, 1.8vw, 26px);
-  width: min(1240px, calc(100% - 48px));
+  width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -2303,6 +2303,66 @@ body.cursor-custom textarea {
 .project-dossier__action {
   padding: 11px 18px;
   font-size: 0.8rem;
+}
+
+/* ------------------------------------------------------------
+   10b — Experience dossier (timeline details)
+   ------------------------------------------------------------ */
+
+.timeline-dossier__panel {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(16, 185, 129, 0.07), transparent 48%),
+    linear-gradient(180deg, #0a0d14 0%, #06080c 100%);
+}
+
+.timeline-dossier .project-dossier__meta span:first-child {
+  color: var(--gold-light);
+}
+
+.timeline-dossier__highlights {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.timeline-dossier__highlights li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.timeline-dossier__highlight-index {
+  padding-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.timeline-dossier__highlights p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.timeline-dossier__cert {
+  border-color: rgba(99, 102, 241, 0.32);
+  background: rgba(99, 102, 241, 0.08);
+  color: #a5b4fc;
+}
+
+.timeline-dossier__cert:hover {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.18);
+  color: #ffffff;
 }
 
 .project-modal {

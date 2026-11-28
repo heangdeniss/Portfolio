@@ -1,16 +1,304 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { gsap, ScrollTrigger } from '../lib/animations';
+import { useExperience } from '../context/ExperienceContext';
 import useReveal from '../hooks/useReveal';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+import useScrollLock from '../hooks/useScrollLock';
 import { timelineData } from '../data/timeline';
 import SectionTitle from './SectionTitle';
 import MagneticButton from './MagneticButton';
 
 const pad = (value) => String(value).padStart(2, '0');
 
+const ExternalIcon = (props) => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M7 17 17 7M9 7h8v8" />
+  </svg>
+);
+
+const CloseIcon = (props) => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+
+const DetailsIcon = (props) => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M4 6h16M4 12h16M4 18h10" />
+  </svg>
+);
+
+const DocumentIcon = (props) => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+  </svg>
+);
+
+function TimelineDossier({ item, index, total, onClose }) {
+  const { lenisRef } = useExperience();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const panelRef = useRef(null);
+  const backdropRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
+  const closingRef = useRef(false);
+
+  useScrollLock(true, lenisRef);
+
+  const close = useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+
+    if (prefersReducedMotion) {
+      onClose();
+      return;
+    }
+
+    gsap.to(panelRef.current, {
+      xPercent: 100,
+      duration: 0.45,
+      ease: 'expo.in',
+    });
+    gsap.to(backdropRef.current, {
+      autoAlpha: 0,
+      duration: 0.35,
+      ease: 'power2.in',
+      onComplete: onClose,
+    });
+  }, [onClose, prefersReducedMotion]);
+
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') close();
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [close]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+
+    const panel = panelRef.current;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        panel,
+        { xPercent: 100 },
+        { xPercent: 0, duration: 0.78, ease: 'expo.out' },
+      );
+      gsap.fromTo(
+        backdropRef.current,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.4, ease: 'power2.out' },
+      );
+
+      const items = panel?.querySelectorAll('[data-dossier-reveal]');
+      if (items?.length) {
+        gsap.fromTo(
+          items,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.56,
+            ease: 'power3.out',
+            stagger: 0.045,
+            delay: 0.12,
+          },
+        );
+      }
+    }, panel);
+
+    return () => context.revert();
+  }, [prefersReducedMotion]);
+
+  const tags = (item.tech || '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+  const hasHighlights = item.highlights?.length > 0;
+
+  return (
+    <div className="project-dossier timeline-dossier" role="presentation">
+      <div ref={backdropRef} className="project-dossier__backdrop" onClick={close} />
+
+      <aside
+        ref={panelRef}
+        className="project-dossier__panel timeline-dossier__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="timeline-dossier-title"
+      >
+        <div className="project-dossier__top">
+          <span className="project-dossier__top-label">
+            Trajectory {pad(index + 1)} / {pad(total)}
+          </span>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="project-dossier__close"
+            onClick={close}
+            aria-label="Close experience dossier"
+            data-cursor="Close"
+          >
+            <CloseIcon />
+          </button>
+        </div>
+
+        <div className="project-dossier__scroll" data-lenis-prevent>
+          <p className="project-dossier__eyebrow" data-dossier-reveal>
+            {item.type || 'Experience'} / Dossier
+          </p>
+          <h2 id="timeline-dossier-title" className="project-dossier__title" data-dossier-reveal>
+            {item.title}
+          </h2>
+
+          <div className="project-dossier__meta" data-dossier-reveal>
+            <span>{item.year}</span>
+            <span>{item.institution}</span>
+          </div>
+
+          {tags.length > 0 && (
+            <div className="project-dossier__tags" data-dossier-reveal>
+              {tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          )}
+
+          <p className="project-dossier__desc" data-dossier-reveal>
+            {item.desc}
+          </p>
+
+          {hasHighlights && (
+            <section
+              className="project-dossier__section"
+              aria-labelledby="timeline-dossier-scope"
+              data-dossier-reveal
+            >
+              <div className="project-dossier__section-head">
+                <span className="project-dossier__section-index">01</span>
+                <h3 id="timeline-dossier-scope">Scope &amp; Responsibilities</h3>
+              </div>
+
+              <ul className="timeline-dossier__highlights">
+                {item.highlights.map((highlight, highlightIndex) => (
+                  <li key={highlight}>
+                    <span className="timeline-dossier__highlight-index">
+                      {pad(highlightIndex + 1)}
+                    </span>
+                    <p>{highlight}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {item.details && (
+            <section
+              className="project-dossier__section"
+              aria-labelledby="timeline-dossier-detail"
+              data-dossier-reveal
+            >
+              <div className="project-dossier__section-head">
+                <span className="project-dossier__section-index">
+                  {hasHighlights ? '02' : '01'}
+                </span>
+                <h3 id="timeline-dossier-detail">Technical Detail</h3>
+              </div>
+              <p className="project-dossier__details">{item.details}</p>
+            </section>
+          )}
+
+          {(item.url || item.certUrl) && (
+            <div className="project-dossier__actions" data-dossier-reveal>
+              {item.url && (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary project-dossier__action"
+                  data-cursor={item.url.includes('github') ? 'GitHub' : 'Live'}
+                >
+                  <span>{item.linkText || 'Open Link'}</span>
+                  <ExternalIcon />
+                </a>
+              )}
+
+              {item.certUrl && (
+                <a
+                  href={item.certUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline project-dossier__action timeline-dossier__cert"
+                  data-cursor="PDF"
+                >
+                  <DocumentIcon />
+                  <span>{item.certLabel || 'View Certificate'}</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  );
+}
+
 export default function Experience() {
   const [ref, visible] = useReveal();
   const [filter, setFilter] = useState('All');
+  const [activeItem, setActiveItem] = useState(null);
   const trackRef = useRef(null);
   const spineRef = useRef(null);
   const counterRef = useRef(null);
@@ -258,6 +546,20 @@ export default function Experience() {
                           </svg>
                         </a>
                       )}
+
+                      {(item.highlights?.length > 0 || item.details) && (
+                        <MagneticButton
+                          as="button"
+                          strength={0.16}
+                          className="timeline-card__btn timeline-card__btn--details"
+                          onClick={() => setActiveItem(item)}
+                          data-cursor="Open"
+                        >
+                          <DetailsIcon />
+                          <span>Details</span>
+                          <ExternalIcon className="timeline-btn__arrow" />
+                        </MagneticButton>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -266,6 +568,17 @@ export default function Experience() {
           </div>
         </div>
       </div>
+
+      {activeItem &&
+        createPortal(
+          <TimelineDossier
+            item={activeItem}
+            index={Math.max(0, timelineData.indexOf(activeItem))}
+            total={timelineData.length}
+            onClose={() => setActiveItem(null)}
+          />,
+          document.body,
+        )}
     </section>
   );
 }
