@@ -15,6 +15,11 @@ url: https://ctc-teacher-student-analyst-web.vercel.app/
 linkText: Explore Live Analytics Platform
 cert: "2-Mr. Heang Denis.pdf"
 certLabel: View MPTC Certificate
+reports:
+  - label: Summary Report
+    url: /mptc-summary-report.pdf
+  - label: Detailed Report
+    url: /mptc-detailed-report.pdf
 related:
   - Profile
 ---

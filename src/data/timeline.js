@@ -43,6 +43,10 @@ const baseTimeline = [
     linkText: 'Explore Live Analytics Platform',
     certUrl: mptcCert,
     certLabel: 'View MPTC Certificate',
+    reports: [
+      { label: 'Summary Report', url: '/mptc-summary-report.pdf' },
+      { label: 'Detailed Report', url: '/mptc-detailed-report.pdf' },
+    ],
   },
   {
     type: 'Experience',

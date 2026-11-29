@@ -167,6 +167,7 @@ function TimelineDossier({ item, index, total, onClose }) {
     .map((tag) => tag.trim())
     .filter(Boolean);
   const hasHighlights = item.highlights?.length > 0;
+  const hasReports = item.reports?.length > 0;
 
   return (
     <div className="project-dossier timeline-dossier" role="presentation">
@@ -260,7 +261,7 @@ function TimelineDossier({ item, index, total, onClose }) {
             </section>
           )}
 
-          {(item.url || item.certUrl) && (
+          {(item.url || item.certUrl || hasReports) && (
             <div className="project-dossier__actions" data-dossier-reveal>
               {item.url && (
                 <a
@@ -287,6 +288,20 @@ function TimelineDossier({ item, index, total, onClose }) {
                   <span>{item.certLabel || 'View Certificate'}</span>
                 </a>
               )}
+
+              {item.reports?.map((report) => (
+                <a
+                  key={report.url}
+                  href={report.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline project-dossier__action timeline-dossier__cert"
+                  data-cursor="PDF"
+                >
+                  <DocumentIcon />
+                  <span>{report.label || 'View Report'}</span>
+                </a>
+              ))}
             </div>
           )}
         </div>
