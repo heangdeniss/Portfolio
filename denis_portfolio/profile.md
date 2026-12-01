@@ -50,6 +50,7 @@ related:
   - LendingClub Pipeline
   - HMM POS Tagger
   - Parking Occupancy CV
+  - Florida House Price NN
   - MPTC Internship
   - ITC Degree
 ---

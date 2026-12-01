@@ -12,6 +12,10 @@ import parkingDetections from '../images/parking_detections.jpg';
 import parkingComparison from '../images/parking_comparison.png';
 import parkingYoloCurves from '../images/parking_yolo_curves.png';
 import parkingPrCurve from '../images/parking_pr_curve.png';
+import floridaLiveDemo from '../images/florida_live_demo.png';
+import floridaCorrelationHeatmap from '../images/florida_correlation_heatmap.png';
+import floridaPriceVsSqft from '../images/florida_price_vs_sqft.png';
+import floridaPriceDistribution from '../images/florida_price_distribution.png';
 import {
   extractListItems,
   getSections,
@@ -140,6 +144,40 @@ const baseProjects = [
         'YOLOv11s:     mAP50 = 0.969 | mAP50-95 = 0.705 | P/R = 0.911/0.950 | 17.2 ms (44.4 FPS) | 18.3 MB (9.4M)\nFaster R-CNN: mAP50 = 0.962 | mAP50-95 = 0.677 | P/R = 0.947/0.927 | 71.7 ms (12.6 FPS) | 165.4 MB (43.3M)\nCross-Class Empty↔Occupied Swaps = 0 (Both Models) | Speedup = 4.2× | Size Reduction = 9.0×',
       details:
         'Built a unified YOLO-label loader with EXIF orientation correction, normalized-to-xyxy conversion, and background class-ID remapping for Torchvision without duplicating datasets. Fine-tuned both models on a 4 GB RTX 3050 GPU using AMP FP16, gradient accumulation, cosine learning rate scheduling, and geometry-preserving augmentations. Exposed six thread-locked FastAPI REST endpoints (health, predict, compare, frame, video, preview) with a zero-PIL OpenCV streaming path, paired with a React 18 + Vite 5 interface supporting image, video-timeline, and independent per-model live streams, unit tests (unittest), and multi-stage CPU/GPU Docker Compose orchestration.',
+    },
+  },
+  {
+    id: 5,
+    slug: 'florida-house-price-nn',
+    title: 'Florida House Price Predictor — First-Principles Neural Network',
+    shortTitle: 'Florida House Price NN',
+    metric: '77.92% Median Acc • 6,635 Redfin Listings',
+    role: 'Deep Learning • PyTorch • GitHub Pages',
+    accent: '#3b82f6',
+    desc: 'Scraped and IQR-cleaned 6,635 Florida Redfin residential listings to train a first-principles 3-layer ReLU neural network (3 → 5 → 5 → 1) with PyTorch tensors using z-score normalized bedrooms, bathrooms, and square footage. Exported the trained weights and training statistics to power both a Streamlit dashboard and a zero-dependency client-side GitHub Pages appraisal app with interactive SVG charts and what-if sensitivity analysis.',
+    tags: ['PyTorch', 'Neural Network', 'Python', 'Streamlit', 'JavaScript', 'BeautifulSoup', 'Scikit-learn'],
+    githubUrl: 'https://github.com/heangdeniss/housePridePredFloridaIn',
+    demoUrl: 'https://heangdeniss.github.io/housePridePredFloridaIn/',
+    images: [
+      floridaLiveDemo,
+      floridaCorrelationHeatmap,
+      floridaPriceVsSqft,
+      floridaPriceDistribution,
+    ],
+    architecture: {
+      flow: [
+        'Redfin Web Scraper (BeautifulSoup, Florida Markets)',
+        'IQR Outlier Filtering (6,635 Clean Listings, 5,308 / 1,327 Split)',
+        'Z-Score Feature & Target Standardization',
+        'PyTorch 3-Layer ReLU MLP (3 → 5 → 5 → 1, Adam, 1,500 Epochs)',
+        'Weight Export Pipeline (Joblib → Static JS Weights)',
+        'Dual Deployment (Streamlit App & Client-Side GitHub Pages + SVG Charts)',
+      ],
+      formulaLabel: '3-Layer ReLU Forward Pass & Z-Score Denormalization (1,327 Test Samples)',
+      formula:
+        'ŷ = [ ReLU(ReLU(x_norm W₁ + b₁) W₂ + b₂) W₃ + b₃ ] · σ_y + μ_y   |   Range = ŷ ± 0.5 · MAE\nR² = 0.3815  |  MAE = $135,607  |  RMSE = $171,422  |  Median Threshold ($499,900) Acc = 77.92%',
+      details:
+        'Built an end-to-end tabular deep learning workflow starting from raw Redfin HTML scraping across Florida markets (Orlando, Tampa, Broward County, Miami) and interquartile-range (IQR) outlier removal. Formulated the 3-layer ReLU multilayer perceptron directly with raw PyTorch nn.Parameter tensors trained via Adam (lr = 0.01, weight_decay = 0.05) on MSE loss for 1,500 epochs. Implemented scripts/export_model.py to serialize learned matrices and normalization stats into docs/model-data.js, enabling zero-backend inference in the browser with live price-tier classification, SVG comparison and market-segment charts, what-if scenario tables, and a JS-vs-Python parity test (tests/test_frontend.js).',
     },
   },
 ];

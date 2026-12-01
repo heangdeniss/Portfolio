@@ -41,6 +41,7 @@ Welcome to my data analytics portfolio. This repository highlights selected proj
 - [Project 3: AI Educational Chatbot](#project-3-ai-educational-chatbot)
 - [Project 4: HMM Part-of-Speech Tagger & Text Segmentation (PGM)](#project-4-hmm-part-of-speech-tagger--text-segmentation-pgm)
 - [Project 5: Parking Lot Occupancy Detection — YOLOv11 vs. Faster R-CNN](#project-5-parking-lot-occupancy-detection--yolov11-vs-faster-rcnn)
+- [Project 6: Florida House Price Predictor — First-Principles Neural Network](#project-6-florida-house-price-predictor--first-principles-neural-network)
 - [Contact](#contact)
 - [Author](#author)
 
@@ -118,6 +119,14 @@ Built a full-stack parking occupancy detector with dual YOLOv11s / Faster R-CNN 
 
 - Tech stack: Python 3.13, PyTorch, Torchvision, Ultralytics YOLOv11, FastAPI, React 18, OpenCV, Docker
 - Repo: https://github.com/heangdeniss/Computer_vision_parking_lot_Detection
+
+### Project 6: Florida House Price Predictor — First-Principles Neural Network
+
+Scraped and IQR-cleaned 6,635 Redfin Florida listings to train a first-principles 3-layer ReLU neural network (3 → 5 → 5 → 1) with PyTorch tensors using z-score normalized bedrooms, bathrooms, and square footage (77.92% median accuracy, $135,607 MAE, $171,422 RMSE). Exported weights and stats to power both a Streamlit app and a zero-dependency GitHub Pages browser estimator with interactive SVG charts and what-if sensitivity analysis.
+
+- Tech stack: Python, PyTorch, Streamlit, JavaScript, BeautifulSoup, Scikit-learn, GitHub Pages
+- Repo: https://github.com/heangdeniss/housePridePredFloridaIn
+- Live Demo: https://heangdeniss.github.io/housePridePredFloridaIn/
 
 ## Contact
 
