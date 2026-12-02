@@ -121,6 +121,36 @@ const PIPELINE_LAYERS_BY_SLUG = {
       color: '#10b981',
     },
   ],
+  'weather-lakehouse-ml': [
+    {
+      step: '01',
+      label: '1. WeatherAPI → Kafka Stream',
+      sub: 'requests + kafka-python Producer • weather_raw Topic • Zookeeper',
+      tag: 'INGESTION',
+      color: '#38bdf8',
+    },
+    {
+      step: '02',
+      label: '2. PySpark Medallion ETL',
+      sub: '30s Micro-Batches • JDBC Bronze/Silver • psycopg2 Gold Star Schema',
+      tag: 'LAKEHOUSE',
+      color: '#f59e0b',
+    },
+    {
+      step: '03',
+      label: '3. APScheduler Auto-Retrain',
+      sub: 'SQLAlchemy + Pandas Dedup • 200-Tree RandomForest (96.88% Acc)',
+      tag: 'AUTO-ML',
+      color: '#a855f7',
+    },
+    {
+      step: '04',
+      label: '4. Streamlit + Altair Serving',
+      sub: '5 Lakehouse Tabs • @st.fragment Hot-Reload • Live Top-5 Forecast',
+      tag: 'SERVING UI',
+      color: '#10b981',
+    },
+  ],
 };
 
 function buildLayersForProject(project) {

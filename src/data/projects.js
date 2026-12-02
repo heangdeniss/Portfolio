@@ -16,6 +16,9 @@ import floridaLiveDemo from '../images/florida_live_demo.png';
 import floridaCorrelationHeatmap from '../images/florida_correlation_heatmap.png';
 import floridaPriceVsSqft from '../images/florida_price_vs_sqft.png';
 import floridaPriceDistribution from '../images/florida_price_distribution.png';
+import weatherArchitecture from '../images/weather_architecture.png';
+import weatherFeatureImportance from '../images/weather_feature_importance.png';
+import weatherModelPerformance from '../images/weather_model_performance.png';
 import {
   extractListItems,
   getSections,
@@ -178,6 +181,47 @@ const baseProjects = [
         'ŷ = [ ReLU(ReLU(x_norm W₁ + b₁) W₂ + b₂) W₃ + b₃ ] · σ_y + μ_y   |   Range = ŷ ± 0.5 · MAE\nR² = 0.3815  |  MAE = $135,607  |  RMSE = $171,422  |  Median Threshold ($499,900) Acc = 77.92%',
       details:
         'Built an end-to-end tabular deep learning workflow starting from raw Redfin HTML scraping across Florida markets (Orlando, Tampa, Broward County, Miami) and interquartile-range (IQR) outlier removal. Formulated the 3-layer ReLU multilayer perceptron directly with raw PyTorch nn.Parameter tensors trained via Adam (lr = 0.01, weight_decay = 0.05) on MSE loss for 1,500 epochs. Implemented scripts/export_model.py to serialize learned matrices and normalization stats into docs/model-data.js, enabling zero-backend inference in the browser with live price-tier classification, SVG comparison and market-segment charts, what-if scenario tables, and a JS-vs-Python parity test (tests/test_frontend.js).',
+    },
+  },
+  {
+    id: 6,
+    slug: 'weather-lakehouse-ml',
+    title: 'Real-Time Weather Lakehouse & Automated Condition Classifier',
+    shortTitle: 'Weather Lakehouse ML',
+    metric: '96.88% Accuracy • 8 Docker Services • Medallion ETL',
+    role: 'Data Engineering • Kafka / Spark • Auto-ML',
+    accent: '#0ea5e9',
+    desc: 'Engineered an 8-service containerized weather lakehouse and automated ML platform with Docker Compose. Live telemetry from WeatherAPI is buffered through Apache Kafka, transformed by PySpark 3.5.1 Structured Streaming into a three-tier PostgreSQL 16 Medallion warehouse (Bronze, Silver, Gold star schema), retrained every 15 minutes via APScheduler and a 200-tree Scikit-learn Random Forest classifier (96.88% test accuracy, macro F1 = 0.98 across 9 classes), and served with zero-restart hot reloads on an interactive Streamlit + Altair dashboard.',
+    tags: [
+      'Kafka',
+      'PySpark',
+      'PostgreSQL',
+      'Scikit-learn',
+      'Streamlit',
+      'Docker',
+      'APScheduler',
+      'Altair',
+      'SQLAlchemy',
+      'Pandas',
+      'Joblib',
+    ],
+    githubUrl: 'https://github.com/heangdeniss/Weather_Prediction',
+    demoUrl: 'https://github.com/heangdeniss/Weather_Prediction',
+    images: [weatherArchitecture, weatherFeatureImportance, weatherModelPerformance],
+    architecture: {
+      flow: [
+        'WeatherAPI Polling (requests + kafka-python Producer)',
+        'Apache Kafka Event Buffer (weather_raw + Zookeeper)',
+        'PySpark 3.5.1 Structured Streaming (30s Micro-Batches)',
+        'PostgreSQL 16 Medallion (Bronze → Silver → Gold Star Schema)',
+        '15-Min Auto-Retrain (SQLAlchemy + Pandas + Scikit-learn RF)',
+        'Zero-Restart Serving (Shared ml_models Volume → Streamlit + Altair)',
+      ],
+      formulaLabel: 'Random Forest Gini Split Criterion & Empirical Evaluation (n = 316 Deduplicated, 64 Test Rows)',
+      formula:
+        'G(S) = 1 - Σ_{k=1}^9 p_k²   |   ŷ = mode{ h_b(x) }_{b=1}^{200}   |   Test Accuracy = 96.88% (Macro F1 = 0.98)\nTop Gini Predictors: cloud (0.2529) + visibility_km (0.1883) + precip_mm (0.1449) + humidity (0.1375) = 72.36%',
+      details:
+        'Library & Infrastructure Roles Across the 8-Container Stack: requests (2.32.3) polls WeatherAPI current.json with timeout and status validation while tagging UTC _metadata; kafka-python (2.0.2) provisions weather_raw via KafkaAdminClient and streams city-keyed JSON via KafkaProducer (linger_ms=100, retries=5); Apache Kafka & Zookeeper (Confluent 7.6.1) decouple ingestion from database writes; PySpark (3.5.1) with spark-sql-kafka and PostgreSQL JDBC (42.7.3) runs 30s checkpointed micro-batches (plus multi-city backfill) enforcing a 31-field StructType schema into bronze.weather_raw and silver.weather_current_clean; psycopg2-binary (2.9.9/2.9.10) executes idempotent INSERT ... ON CONFLICT upserts into gold.dim_location, gold.dim_condition, and gold.fact_weather_current as well as dashboard SQL queries; PostgreSQL 16 & pgAdmin 4 host the indexed Medallion warehouse and web SQL UI; SQLAlchemy (2.0.36 QueuePool) manages pooled pre-pinged Silver extraction with exponential-backoff retries; pandas (2.2.3) & NumPy handle two-stage timestamp/feature deduplication (336 raw → 316 clean), derived-field imputation, CSV persistence, and probability sorting; scikit-learn (1.8.0) fits LabelEncoder and a 200-tree RandomForestClassifier across 15 predictors with stratified 80/20 evaluation; joblib (1.4.2) serializes model binaries across the shared ml_models volume; APScheduler (3.10.4 BlockingScheduler) runs startup and 15-minute retrain cycles; Streamlit (1.45.1) & Altair (5.5.0) deliver the 5-tab Lakehouse UI with @st.fragment zero-restart cache/model reloads and interactive 15-minute time-series charts; Docker Compose orchestrates all 8 containers over weather_net with 5 persistent volumes.',
     },
   },
 ];

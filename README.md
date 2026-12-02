@@ -42,6 +42,7 @@ Welcome to my data analytics portfolio. This repository highlights selected proj
 - [Project 4: HMM Part-of-Speech Tagger & Text Segmentation (PGM)](#project-4-hmm-part-of-speech-tagger--text-segmentation-pgm)
 - [Project 5: Parking Lot Occupancy Detection — YOLOv11 vs. Faster R-CNN](#project-5-parking-lot-occupancy-detection--yolov11-vs-faster-rcnn)
 - [Project 6: Florida House Price Predictor — First-Principles Neural Network](#project-6-florida-house-price-predictor--first-principles-neural-network)
+- [Project 7: Real-Time Weather Lakehouse & Automated Condition Classifier](#project-7-real-time-weather-lakehouse--automated-condition-classifier)
 - [Contact](#contact)
 - [Author](#author)
 
@@ -127,6 +128,13 @@ Scraped and IQR-cleaned 6,635 Redfin Florida listings to train a first-principle
 - Tech stack: Python, PyTorch, Streamlit, JavaScript, BeautifulSoup, Scikit-learn, GitHub Pages
 - Repo: https://github.com/heangdeniss/housePridePredFloridaIn
 - Live Demo: https://heangdeniss.github.io/housePridePredFloridaIn/
+
+### Project 7: Real-Time Weather Lakehouse & Automated Condition Classifier
+
+Built an 8-service containerized weather lakehouse and automated ML platform orchestrated with Docker Compose. Live telemetry from WeatherAPI (`requests`) is streamed via `kafka-python` into Apache Kafka (`weather_raw` + Zookeeper), transformed by PySpark 3.5.1 Structured Streaming (`spark-sql-kafka`, PostgreSQL JDBC, `psycopg2`) into a three-tier PostgreSQL 16 Medallion warehouse (`bronze`, `silver`, `gold` star schema), periodically deduplicated and retrained every 15 minutes (`SQLAlchemy`, `pandas`, `scikit-learn` 200-tree `RandomForestClassifier`, `joblib`, `APScheduler`) achieving 96.88% test accuracy (macro F1 = 0.98), and served with zero-restart hot reloads via `Streamlit` and `Altair`.
+
+- Tech stack: Apache Kafka, PySpark 3.5.1, PostgreSQL 16, Scikit-learn, Streamlit, Altair, SQLAlchemy, Pandas, Joblib, APScheduler, Docker Compose
+- Repo: https://github.com/heangdeniss/Weather_Prediction
 
 ## Contact
 

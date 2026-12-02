@@ -51,6 +51,7 @@ related:
   - HMM POS Tagger
   - Parking Occupancy CV
   - Florida House Price NN
+  - Weather Lakehouse ML
   - MPTC Internship
   - ITC Degree
 ---
