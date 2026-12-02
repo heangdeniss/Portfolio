@@ -18,6 +18,8 @@ import floridaPriceVsSqft from '../images/florida_price_vs_sqft.png';
 import floridaPriceDistribution from '../images/florida_price_distribution.png';
 import weatherDashboardGold from '../images/weather_dashboard_gold.png';
 import weatherDashboardPrediction from '../images/weather_dashboard_prediction.png';
+import weatherTestConfusionMatrix from '../images/weather_test_confusion_matrix.png';
+import weatherFeatureCorrelationResults from '../images/weather_feature_correlation_results.png';
 import weatherDashboardMl from '../images/weather_dashboard_ml.png';
 import weatherDashboardBronze from '../images/weather_dashboard_bronze.png';
 import {
@@ -211,6 +213,8 @@ const baseProjects = [
     images: [
       weatherDashboardGold,
       weatherDashboardPrediction,
+      weatherTestConfusionMatrix,
+      weatherFeatureCorrelationResults,
       weatherDashboardMl,
       weatherDashboardBronze,
     ],

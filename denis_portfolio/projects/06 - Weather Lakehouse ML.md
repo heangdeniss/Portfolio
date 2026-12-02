@@ -12,7 +12,7 @@ accent: "#0ea5e9"
 tags: [Kafka, PySpark, PostgreSQL, Scikit-learn, Streamlit, Docker, APScheduler, Altair, SQLAlchemy, Pandas, Joblib]
 githubUrl: https://github.com/heangdeniss/Weather_Prediction
 demoUrl: https://github.com/heangdeniss/Weather_Prediction
-images: [weather_dashboard_gold.png, weather_dashboard_prediction.png, weather_dashboard_ml.png, weather_dashboard_bronze.png]
+images: [weather_dashboard_gold.png, weather_dashboard_prediction.png, weather_test_confusion_matrix.png, weather_feature_correlation_results.png, weather_dashboard_ml.png, weather_dashboard_bronze.png]
 related:
   - Profile
   - Motion System
