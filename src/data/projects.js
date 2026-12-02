@@ -27,6 +27,7 @@ import {
   getSections,
   notesIn,
   plainText,
+  renderInline,
   resolveAsset,
 } from '../lib/vault';
 
@@ -230,8 +231,22 @@ const baseProjects = [
       formulaLabel: 'Random Forest Gini Split Criterion & Empirical Evaluation (n = 316 Deduplicated, 64 Test Rows)',
       formula:
         'G(S) = 1 - Σ_{k=1}^9 p_k²   |   ŷ = mode{ h_b(x) }_{b=1}^{200}   |   Test Accuracy = 96.88% (Macro F1 = 0.98)\nTop Gini Predictors: cloud (0.2529) + visibility_km (0.1883) + precip_mm (0.1449) + humidity (0.1375) = 72.36%',
-      details:
-        'Library & Infrastructure Roles Across the 8-Container Stack: requests (2.32.3) polls WeatherAPI current.json with timeout and status validation while tagging UTC _metadata; kafka-python (2.0.2) provisions weather_raw via KafkaAdminClient and streams city-keyed JSON via KafkaProducer (linger_ms=100, retries=5); Apache Kafka & Zookeeper (Confluent 7.6.1) decouple ingestion from database writes; PySpark (3.5.1) with spark-sql-kafka and PostgreSQL JDBC (42.7.3) runs 30s checkpointed micro-batches (plus multi-city backfill) enforcing a 31-field StructType schema into bronze.weather_raw and silver.weather_current_clean; psycopg2-binary (2.9.9/2.9.10) executes idempotent INSERT ... ON CONFLICT upserts into gold.dim_location, gold.dim_condition, and gold.fact_weather_current as well as dashboard SQL queries; PostgreSQL 16 & pgAdmin 4 host the indexed Medallion warehouse and web SQL UI; SQLAlchemy (2.0.36 QueuePool) manages pooled pre-pinged Silver extraction with exponential-backoff retries; pandas (2.2.3) & NumPy handle two-stage timestamp/feature deduplication (336 raw → 316 clean), derived-field imputation, CSV persistence, and probability sorting; scikit-learn (1.8.0) fits LabelEncoder and a 200-tree RandomForestClassifier across 15 predictors with stratified 80/20 evaluation; joblib (1.4.2) serializes model binaries across the shared ml_models volume; APScheduler (3.10.4 BlockingScheduler) runs startup and 15-minute retrain cycles; Streamlit (1.45.1) & Altair (5.5.0) deliver the 5-tab Lakehouse UI with @st.fragment zero-restart cache/model reloads and interactive 15-minute time-series charts; Docker Compose orchestrates all 8 containers over weather_net with 5 persistent volumes.',
+      details: 'Libraries & tools powering the 8-container pipeline:',
+      detailItems: [
+        '<strong>requests</strong> — Polls live JSON weather telemetry from WeatherAPI over HTTP with timeout &amp; status checks.',
+        '<strong>kafka-python</strong> — Auto-creates the <code>weather_raw</code> topic and streams city-keyed JSON events into Kafka.',
+        '<strong>Apache Kafka &amp; Zookeeper</strong> — Decouples API polling from database writes with durable event buffering.',
+        '<strong>PySpark &amp; PostgreSQL JDBC</strong> — Runs 30s checkpointed micro-batches (plus batch backfill) parsing 31 typed columns into Bronze &amp; Silver tables.',
+        '<strong>psycopg2-binary</strong> — Executes idempotent <code>ON CONFLICT</code> upserts into the Gold star schema and serves dashboard SQL queries.',
+        '<strong>PostgreSQL 16 &amp; pgAdmin 4</strong> — Stores indexed Bronze, Silver, and Gold tables alongside a browser SQL inspection UI.',
+        '<strong>SQLAlchemy (QueuePool)</strong> — Manages pooled, pre-pinged PostgreSQL connections for reliable Silver-layer ML extraction.',
+        '<strong>pandas &amp; NumPy</strong> — Deduplicates timestamps/feature vectors (336 → 316 rows), fills nulls, and sorts prediction probabilities.',
+        '<strong>scikit-learn</strong> — Trains a 200-tree <code>RandomForestClassifier</code> with <code>LabelEncoder</code> and stratified 80/20 evaluation (96.88% accuracy).',
+        '<strong>joblib</strong> — Serializes and loads trained model and encoder artifacts across the shared Docker volume.',
+        '<strong>APScheduler</strong> — Triggers automated data refresh and model retraining every 15 minutes.',
+        '<strong>Streamlit &amp; Altair</strong> — Powers the 5-tab Lakehouse UI, interactive Vega-Lite charts, live forecasts, and zero-restart model reloads.',
+        '<strong>Docker Compose</strong> — Orchestrates all 8 isolated containers, healthchecks, and 5 persistent named volumes.',
+      ],
     },
   },
 ];
@@ -246,6 +261,8 @@ function projectFromNote(note) {
   const detailSection = sections.details || '';
   const codeMatch = formulaSection.match(/```[^\n]*\n([\s\S]*?)```/);
   const flow = extractListItems(architecture);
+  const detailItems = extractListItems(detailSection).map(renderInline);
+  const detailIntro = plainText(detailSection.replace(/^\s*[-*+]\s+.*$/gm, ''));
   const images = (Array.isArray(note.data.images) ? note.data.images : [])
     .map(resolveAsset)
     .filter(Boolean);
@@ -272,7 +289,10 @@ function projectFromNote(note) {
         base.architecture?.formulaLabel ||
         '',
       formula: codeMatch ? codeMatch[1].trim() : base.architecture?.formula || '',
-      details: plainText(detailSection) || base.architecture?.details || '',
+      details: detailItems.length
+        ? detailIntro
+        : plainText(detailSection) || base.architecture?.details || '',
+      detailItems: detailItems.length ? detailItems : base.architecture?.detailItems || [],
     },
   };
 }

@@ -343,7 +343,16 @@ function ProjectDossier({ project, onClose, onOpenImage }) {
             <pre className="project-dossier__formula">
               <code>{project.architecture.formula}</code>
             </pre>
-            <p className="project-dossier__details">{project.architecture.details}</p>
+            {project.architecture.details && (
+              <p className="project-dossier__details">{project.architecture.details}</p>
+            )}
+            {project.architecture.detailItems?.length > 0 && (
+              <ul className="project-dossier__details-list">
+                {project.architecture.detailItems.map((item, idx) => (
+                  <li key={idx} dangerouslySetInnerHTML={{ __html: item }} />
+                ))}
+              </ul>
+            )}
           </section>
 
           <section

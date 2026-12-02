@@ -2251,6 +2251,34 @@ body.cursor-custom textarea {
   color: var(--text-muted);
 }
 
+.project-dossier__details-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.project-dossier__details-list li::marker {
+  color: var(--project-accent, #38bdf8);
+}
+
+.project-dossier__details-list strong {
+  color: var(--text-primary, #f8fafc);
+  font-weight: 600;
+}
+
+.project-dossier__details-list code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #fde68a;
+}
+
 .project-dossier__gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -42,18 +42,18 @@ Top Gini Predictors: cloud (0.2529) + visibility_km (0.1883) + precip_mm (0.1449
 
 ## Details
 
-Library & Infrastructure Roles Across the 8-Container Stack:
+Libraries & tools powering the 8-container pipeline:
 
-- **requests (2.32.3):** Polls WeatherAPI's live REST endpoint (`current.json`) with timeout control and `raise_for_status()` error handling in `weather_producer.py` and `weather_batch_job.py`, enriching payloads with UTC ingestion `_metadata`.
-- **kafka-python (2.0.2):** `KafkaAdminClient` verifies broker readiness and auto-provisions the `weather_raw` topic (`NewTopic`), while `KafkaProducer` serializes UTF-8 city keys and JSON events with batching (`linger_ms=100`) and `retries=5`.
-- **Apache Kafka & Zookeeper (Confluent 7.6.1):** Zookeeper coordinates broker metadata on port `2181`, while Kafka decouples API polling from database writes as a durable event buffer across internal (`9092`) and host (`29092`) listeners.
-- **PySpark (3.5.1) + spark-sql-kafka + PostgreSQL JDBC (42.7.3):** Consumes Kafka `weather_raw` from `earliest` offsets in 30-second micro-batches with persistent checkpoints, enforces a 31-field nested `StructType` schema via `from_json`, bulk-appends `bronze.weather_raw` and `silver.weather_current_clean` over JDBC, and supports multi-city backfill via `weather_batch_job.py`.
-- **psycopg2-binary (2.9.9 / 2.9.10):** Drives idempotent `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING` upserts inside Spark's `foreachBatch` (`upsert_gold`) to maintain `gold.dim_location`, `gold.dim_condition`, and `gold.fact_weather_current` without duplicate rows, and runs parameterized SQL queries in the Streamlit dashboard.
-- **PostgreSQL 16 & pgAdmin 4 (8.12):** Hosts the three-schema Medallion warehouse (`bronze`, `silver`, `gold` star schema with unique constraints and descending time indexes) alongside a browser SQL inspection UI on port `5050`.
-- **SQLAlchemy (2.0.36, QueuePool):** Manages pooled, pre-pinged PostgreSQL connections (`pool_size=5`, `max_overflow=10`, `pool_recycle=3600`) with exponential-backoff retries to extract labeled Silver records in `prepare_training_data.py` and `live_retrain.py`.
-- **pandas (2.2.3) & NumPy:** Executes SQL dataframe extraction (`pd.read_sql`), two-stage deduplication on `last_updated` and identical feature vectors (`336` raw rows → `316` unique samples), missing-value fallback (`windchill_c`, `heatindex_c`, `dewpoint_c` → `temp_c`), CSV export, and probability array sorting (`argsort`) during inference.
-- **scikit-learn (1.8.0):** Encodes weather condition labels (`LabelEncoder`), runs stratified 80/20 splitting (`train_test_split`, `random_state=42`), fits a 200-tree `RandomForestClassifier` (`max_depth=15`, `min_samples_leaf=2`) on 15 meteorological predictors, and generates `accuracy_score` and per-class `classification_report` metrics.
-- **joblib (1.4.2):** Persists and loads binary model artifacts (`weather_condition_model.pkl`, `label_encoder.pkl`) across the shared Docker `ml_models` volume mounted read-only into the dashboard container.
-- **APScheduler (3.10.4, BlockingScheduler):** Orchestrates `combined_retrain()` immediately on startup and on a recurring 15-minute interval (`misfire_grace_time=60`) with file and stdout `logging`.
-- **Streamlit (1.45.1) & Altair (5.5.0):** Powers the 5-tab Lakehouse UI (`Bronze`, `Silver`, `Gold`, `Machine Learning`, `Prediction`), uses `@st.fragment` database polling + `@st.cache_data` clearing to hot-reload new models with zero restarts, renders interactive 15-minute Vega-Lite/Altair time-series and bar charts, and serves live top-5 condition probability forecasts.
-- **Docker & Docker Compose:** Isolates all 8 services over the `weather_net` bridge network with service healthchecks and 5 persistent named volumes (`zookeeper_data`, `spark_checkpoints`, `postgres_data`, `pgadmin_data`, `ml_models`).
+- **requests** — Polls live JSON weather telemetry from WeatherAPI over HTTP with timeout & status checks.
+- **kafka-python** — Auto-creates the `weather_raw` topic and streams city-keyed JSON events into Kafka.
+- **Apache Kafka & Zookeeper** — Decouples API polling from database writes with durable event buffering.
+- **PySpark & PostgreSQL JDBC** — Runs 30s checkpointed micro-batches (plus batch backfill) parsing 31 typed columns into Bronze & Silver tables.
+- **psycopg2-binary** — Executes idempotent `ON CONFLICT` upserts into the Gold star schema and serves dashboard SQL queries.
+- **PostgreSQL 16 & pgAdmin 4** — Stores indexed Bronze, Silver, and Gold tables alongside a browser SQL inspection UI.
+- **SQLAlchemy (QueuePool)** — Manages pooled, pre-pinged PostgreSQL connections for reliable Silver-layer ML extraction.
+- **pandas & NumPy** — Deduplicates timestamps/feature vectors (336 → 316 rows), fills nulls, and sorts prediction probabilities.
+- **scikit-learn** — Trains a 200-tree `RandomForestClassifier` with `LabelEncoder` and stratified 80/20 evaluation (96.88% accuracy).
+- **joblib** — Serializes and loads trained model and encoder artifacts across the shared Docker volume.
+- **APScheduler** — Triggers automated data refresh and model retraining every 15 minutes.
+- **Streamlit & Altair** — Powers the 5-tab Lakehouse UI, interactive Vega-Lite charts, live forecasts, and zero-restart model reloads.
+- **Docker Compose** — Orchestrates all 8 isolated containers, healthchecks, and 5 persistent named volumes.
