@@ -426,8 +426,8 @@ export default function Hero() {
               </MagneticButton>
 
               <MagneticButton
-                href="/Heang_Denis_CV.pdf"
-                download="Heang_Denis_CV.pdf"
+                href="/HEANG_Denis_CV.pdf"
+                download="HEANG_Denis_CV.pdf"
                 className="btn btn-secondary hero__btn-cv"
                 strength={0.2}
                 title="Download CV (PDF)"

@@ -46,6 +46,8 @@ const baseTimeline = [
     reports: [
       { label: 'Summary Report', url: '/mptc-summary-report.pdf' },
       { label: 'Detailed Report', url: '/mptc-detailed-report.pdf' },
+      { label: 'Presentation Slide', url: '/HEANG_Denis_Slide_Final.pdf' },
+      { label: 'Thesis Report', url: '/HEANG_Denis_Thesis_Report_2026.pdf' },
     ],
   },
   {
