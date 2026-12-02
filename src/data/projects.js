@@ -16,9 +16,10 @@ import floridaLiveDemo from '../images/florida_live_demo.png';
 import floridaCorrelationHeatmap from '../images/florida_correlation_heatmap.png';
 import floridaPriceVsSqft from '../images/florida_price_vs_sqft.png';
 import floridaPriceDistribution from '../images/florida_price_distribution.png';
-import weatherArchitecture from '../images/weather_architecture.png';
-import weatherFeatureImportance from '../images/weather_feature_importance.png';
-import weatherModelPerformance from '../images/weather_model_performance.png';
+import weatherDashboardGold from '../images/weather_dashboard_gold.png';
+import weatherDashboardPrediction from '../images/weather_dashboard_prediction.png';
+import weatherDashboardMl from '../images/weather_dashboard_ml.png';
+import weatherDashboardBronze from '../images/weather_dashboard_bronze.png';
 import {
   extractListItems,
   getSections,
@@ -207,7 +208,12 @@ const baseProjects = [
     ],
     githubUrl: 'https://github.com/heangdeniss/Weather_Prediction',
     demoUrl: 'https://github.com/heangdeniss/Weather_Prediction',
-    images: [weatherArchitecture, weatherFeatureImportance, weatherModelPerformance],
+    images: [
+      weatherDashboardGold,
+      weatherDashboardPrediction,
+      weatherDashboardMl,
+      weatherDashboardBronze,
+    ],
     architecture: {
       flow: [
         'WeatherAPI Polling (requests + kafka-python Producer)',
